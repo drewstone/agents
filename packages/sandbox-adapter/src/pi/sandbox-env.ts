@@ -294,7 +294,9 @@ async function run(
 		return err(new FileError("unknown", cause.message, path, cause));
 	}
 	if (result.exitCode !== 0) {
-		const code = /No such file/i.test(result.stderr) ? "not_found" : "unknown";
+		const code = /No such file|can't cd to/i.test(result.stderr)
+			? "not_found"
+			: "unknown";
 		return err(
 			new FileError(
 				code,
