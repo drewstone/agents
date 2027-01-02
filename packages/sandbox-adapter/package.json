@@ -15,6 +15,7 @@
 		"e2b",
 		"daytona",
 		"freestyle",
+		"tangle",
 		"docker",
 		"agent",
 		"ai",
@@ -54,6 +55,10 @@
 			"types": "./dist/freestyle.d.ts",
 			"default": "./dist/freestyle.js"
 		},
+		"./tangle": {
+			"types": "./dist/tangle.d.ts",
+			"default": "./dist/tangle.js"
+		},
 		"./pi": {
 			"types": "./dist/pi/index.d.ts",
 			"default": "./dist/pi/index.js"
@@ -70,6 +75,7 @@
 		"@daytonaio/sdk": "^0.216.0",
 		"@earendil-works/chord": "~1.10.0",
 		"@earendil-works/pi-durable": "~1.10.0",
+		"@tangle-network/sandbox": "^1.0.1140",
 		"e2b": "^2.51.0",
 		"freestyle": "^0.2.16"
 	},
@@ -88,6 +94,9 @@
 		},
 		"freestyle": {
 			"optional": true
+		},
+		"@tangle-network/sandbox": {
+			"optional": true
 		}
 	},
 	"devDependencies": {
@@ -95,6 +104,7 @@
 		"@earendil-works/chord": "1.10.0",
 		"@earendil-works/pi-durable": "1.10.0",
 		"@types/node": "^24.0.0",
+		"@tangle-network/sandbox": "^1.0.1140",
 		"e2b": "^2.51.0",
 		"freestyle": "^0.2.16",
 		"typescript": "^5.9.2",

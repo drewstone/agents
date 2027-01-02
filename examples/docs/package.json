@@ -24,6 +24,7 @@
 		"@rivet-dev/workflows": "^1.0.0",
 		"@rivetkit/react": "^3.1.2",
 		"@slack/web-api": "^8.2.0",
+		"@tangle-network/sandbox": "^1.0.1140",
 		"discord-interactions": "^4.4.0",
 		"e2b": "^2.51.0",
 		"freestyle": "^0.2.16",
