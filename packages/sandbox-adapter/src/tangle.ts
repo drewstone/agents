@@ -82,7 +82,10 @@ export function tangleProvider(
 				throw new Error(
 					`tangle sandbox ${id} failed${box.error ? `: ${box.error}` : ""}`,
 				);
-			if (box.status !== "running") await box.resume();
+			// `resume()` is documented for a stopped sandbox. A create that is
+			// still pending or provisioning is waited on instead.
+			if (box.status === "stopped") await box.resume();
+			else if (box.status !== "running") await box.waitFor("running");
 			await box.fs.mkdir(cwd, { recursive: true });
 			return tangleSandbox(box, cwd);
 		},

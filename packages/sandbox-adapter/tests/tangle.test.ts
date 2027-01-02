@@ -39,6 +39,20 @@ describe("tangle provider", () => {
 		expect(await sandbox?.exists("/home/agent")).toBe(true);
 	});
 
+	test("connect waits for a provisioning sandbox instead of calling resume", async () => {
+		const fake = new FakeTangle();
+		const provider = tangleProvider({ client: fake.client });
+		const id = await provider.create(context);
+		const box = fake.boxes.get(id);
+		if (!box) throw new Error("created sandbox missing from fake");
+		box.status = "provisioning";
+		const sandbox = await provider.connect(context, id);
+		expect(sandbox?.cwd).toBe("/home/agent");
+		expect(box.status).toBe("running");
+		expect(box.resumeCalls).toBe(0);
+		expect(box.waitCalls).toBe(1);
+	});
+
 	test("connect returns undefined when the sandbox is missing, deleted, or expired", async () => {
 		const fake = new FakeTangle();
 		const provider = tangleProvider({ client: fake.client });
@@ -193,6 +207,8 @@ class FakeTangle {
 class FakeBox {
 	status: Status = "running";
 	error: string | undefined;
+	resumeCalls = 0;
+	waitCalls = 0;
 	readonly files = new Map<string, { directory: boolean; content: Buffer }>();
 	readonly instance: SandboxInstance;
 
@@ -211,6 +227,11 @@ class FakeBox {
 				return box.error;
 			},
 			resume: async () => {
+				this.resumeCalls += 1;
+				this.status = "running";
+			},
+			waitFor: async () => {
+				this.waitCalls += 1;
 				this.status = "running";
 			},
 			stop: async () => {
